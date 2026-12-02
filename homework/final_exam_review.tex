@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage{url}
+\usepackage{alltt}
+\usepackage{bm}
+\usepackage{bbm}
+\linespread{1}
+\textwidth 6.5in
+\oddsidemargin 0.in
+\addtolength{\topmargin}{-1in}
+\addtolength{\textheight}{2in}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+
+\begin{document}
+
+
+\begin{center}
+\Large
+STA 712 Final Exam Review\\
+\normalsize
+\vspace{5mm}
+\end{center} 
+
+\noindent \textbf{Information:} The final exam is cumulative, and will cover material from the whole semester. The questions below focus on material since the midterm exam (see the midterm review for material from the first half of the course). The questions here are not completely comprehensive, but will give you a sense of the kinds of questions I could ask on the exam.
+
+\section*{Zero-truncated Poisson}
+
+In some situations, a count variable takes on only \textit{positive} values (no 0s). For example, the number of people in each household in a population survey must always be at least 1 (otherwise, there would be no one to respond to the survey!).\\
+
+\noindent In this situation, we can use the \textbf{zero-truncated Poisson} (ZTP) distribution (also called the \textit{positive Poisson} distribution). We say that $Y \sim ZTP(\lambda)$ if $Y$ takes values 1, 2, 3, ... and has probability function
+
+$$P(Y = y) = \frac{\lambda^y e^{-\lambda}}{y!(1 - e^{-\lambda})}$$
+
+\begin{enumerate}
+\item  
+\begin{enumerate}
+\item Show that the zero-truncated Poisson is an EDM by identifying $\theta$, $\kappa(\theta)$, and $\phi$.
+
+\item Use EDM properties to find the mean and variance of $Y \sim ZTP(\lambda)$.
+\end{enumerate}
+\end{enumerate}
+
+\section*{Hurdle model}
+
+Sometimes, count data includes more 0s than a typical count distribution (such as a Poisson or Negative Binomial) can account for. In class, we discussed zero-inflated models (ZIP and ZINB in particular) as one method to account for excess 0s. In a zero-inflated model, the observed 0s are viewed as a mixture of \textit{structural} and \textit{random} 0s.\\
+
+\noindent An alternative method is a \textbf{hurdle model}, which separately models the zero and non-zero counts. Suppose we have data $(\mathbf{x}_1, Y_1),...,(\mathbf{x}_n, Y_n)$ from some joint distribution, where $\mathbf{x}_i$ is a vector of explanatory variables and $Y_i$ is a count. A Poisson hurdle model for the relationship between $\mathbf{x}_i$ and $Y_i$ is
+
+\begin{align*}
+P(Y_i > 0 | \mathbf{x}_i) &= p_i \hspace{1cm} Y_i | (Y_i > 0, \mathbf{x}_i) \sim ZTP(\lambda_i) \\
+\log \left( \frac{p_i}{1 - p_i} \right) &= \mathbf{x}_i^T \boldsymbol{\gamma} \\
+\log(\lambda_i) &= \mathbf{x}_i^T \boldsymbol{\beta}
+\end{align*}
+
+\noindent That is, we have a logistic regression model (with coefficients $\boldsymbol{\gamma}$) modeling the probability of a non-zero count, and a count regression model (with log link) for distribution of the response \textit{conditional} on observing a non-zero count. (If we want to, we could also use two different sets of explanatory variables for the two pieces of our systematic component, but for simplicity let's assume we just use $\mathbf{x}_i$ for both). Note here that $\lambda_i$ is \textit{not} the mean of the truncated distribution -- it is the mean of the non-truncated distribution.\\
+
+\noindent The nice thing about a hurdle model is that the math for estimating the coefficients is easier than in a ZIP model. In particular, we can derive the score and Hessian, and use Newton's method.
+
+\begin{enumerate}
+\item[2.] Let $Z_i = \mathbb{I}\{Y_i > 0\}$ and $\mu_i = \mathbb{E}[Y_i | Y_i > 0, \mathbf{x}_i]$. For the questions below, you may use general EDM results from class.
+
+\begin{enumerate}
+
+\item Show that the score function is
+
+$$U(\boldsymbol{\gamma}, \boldsymbol{\beta}) = \begin{bmatrix}
+\sum \limits_{i=1}^n (Z_i - p_i) \mathbf{x}_i \\
+\\
+\sum \limits_{i=1}^n Z_i(Y_i - \mu_i) \mathbf{x}_i
+\end{bmatrix}$$
+
+\item Show that the Hessian is
+
+$$\mathbf{H}(\boldsymbol{\gamma}, \boldsymbol{\beta}) = \begin{bmatrix}
+- \sum \limits_{i=1}^n w_{i, \text{zero}} \ \mathbf{x}_i \mathbf{x}_i^T & \mathbf{0} \\
+\mathbf{0} & - \sum \limits_{i=1}^n w_{i, \text{count}} \ Z_i \mathbf{x}_i \mathbf{x}_i^T
+\end{bmatrix}$$
+
+where $w_{i, \text{zero}}$ and $w_{i, \text{count}}$ are weights for the zero and count components of the model, respectively. Your answer should include an expression for $w_{i, \text{zero}}$ and $w_{i, \text{count}}$.\\
+
+(The fact that the Hessian is block diagonal is important! It means that estimates of $\boldsymbol{\gamma}$ and $\boldsymbol{\beta}$ are independent, and can be computed separately).
+
+\item We can use a hurdle model to address excess 0s, and so there is a temptation to check the rootogram for our fitted hurdle model to assess whether we have accurately captured the observed number of 0s. \textbf{However}, while the rootogram will be helpful for assessing whether we have accurately captured the zero-truncated distribution, it is \textit{not} helpful for checking the 0s.\\
+
+This is because a hurdle model forces the predicted and observed numbers of 0s to be equal! To verify this, show that if the model includes an intercept, then
+
+$$\sum \limits_{i=1}^n (1 - \widehat{p}_i) = \sum \limits_{i=1}^n \mathbb{I}\{Y_i = 0\}$$
+
+(The score function will be helpful!)
+
+\end{enumerate}
+\end{enumerate}
+
+\section*{Marginal mean vs. variance}
+
+Suppose we have data $(X_1, Y_1),...,(X_n, Y_n)$, where $Y$ is a count variable, and we want to fit a Poisson model:
+
+\begin{align*}
+Y_i | X_i &\sim Poisson(\mu_i) \\
+\log(\mu_i) &= \beta_0 + \beta_1 X_i
+\end{align*}
+
+\noindent However, we know that the Poisson distribution has equal mean and variance: $\mathbb{E}[Y_i | X_i] = Var(Y_i | X_i)$. So, we may be tempted to check whether the Poisson distribution is appropriate by comparing the sample mean $\overline{Y} = \frac{1}{n} \sum \limits_{i=1}^n Y_i$ with the sample variance $\frac{1}{n - 1} \sum \limits_{i=1}^n (Y_i - \overline{Y})^2$, deciding that a substantially larger sample variance is evidence of overdispersion.\\
+
+\noindent Unfortunately, this approach will not work, because it examines the marginal distribution of $Y$ rather than the conditional distribution (and our Poisson assumption deals with the conditional distribution). In fact, if the Poisson model is correctly specified, then we are almost always \textit{guaranteed} to see $Var(Y_i) > \mathbb{E}[Y_i]$.
+
+\begin{enumerate}
+\item[3.] 
+
+\begin{enumerate}
+\item Suppose that the Poisson model is correctly specified. Using the law of iterated expectation and the law of total variance, find expressions for $\mathbb{E}[Y_i]$ and $Var(Y_i)$ in terms of $\beta_0$, $\beta_1$, and $X_i$.
+
+\item Using part (a), show that $Var(Y_i) = \mathbb{E}[Y_i]$ if and only if either $Var(X_i) = 0$ or $\beta_1 = 0$. Otherwise, $Var(Y_i) > \mathbb{E}[Y_i]$.
+
+\item Using part (a), show that $Var(Y_i)$ increases as $Var(X_i)$ increases.
+\end{enumerate}
+\end{enumerate}
+
+\section*{Robust variance and quasi-Poisson models}
+
+Suppose we have iid data $(\mathbf{x}_1, Y_1),...,(\mathbf{x}_n, Y_n)$ from some (unknown) distribution. Let $\mu_i = \mathbb{E}[Y_i | \mathbf{x}_i]$, and suppose we \textit{correctly} assume that
+
+$$\log(\mu_i) = \mathbf{x}_i^T \boldsymbol{\beta}$$
+
+\noindent To estimate $\boldsymbol{\beta}$, we decide to fit a Poisson model; the systematic component is correct, but the random component may be wrong! That is, $\widehat{\boldsymbol{\beta}}$ satisfies
+
+$$\sum \limits_{i=1}^n (Y_i - \exp\{\mathbf{x}_i^T \widehat{\boldsymbol{\beta}}\}) \mathbf{x}_i = \boldsymbol{0}$$
+
+\noindent This means that $\widehat{\boldsymbol{\beta}}$ is an M-estimator, and from STA 711 we know (under mild assumptions, which do not require our model to be correct) that
+
+$$\sqrt{n}(\widehat{\boldsymbol{\beta}} - \boldsymbol{\beta}) \overset{d}{\to} N(\mathbf{0}, \mathbf{S})$$
+
+\begin{enumerate}
+\item[4.] 
+
+\begin{enumerate}
+\item Write down the sandwich variance $\mathbf{S}$, in terms of expectations involving $\mathbf{x}_i$, $Y_i$, and $\boldsymbol{\beta}$.
+
+\item Suppose that $Var(Y_i | \mathbf{x}_i) = \phi \mu_i$, for some $\phi > 0$. Show that
+$$\mathbf{S} = \phi \left( \mathbb{E}[\mu_i \mathbf{x}_i \mathbf{x}_i^T] \right)^{-1}$$
+\end{enumerate}
+\end{enumerate}
+
+\noindent (The right hand side of the equation in part (b) is $\phi$ times the inverse Fisher information for a Poisson model, which is the quasi-Poisson variance-covariance matrix. In other words, we should think of the quasi-Poisson variance as the sandwich variance if we make an additional assumption about the mean-variance relationship).
+
+\section*{Categorical distribution}
+
+Binary logistic regression allows us to model a categorical response variable with two levels. What if I want to model a categorical response with \textit{more} than two levels?\\
+
+\noindent We say that $Y \sim Categorical(p_1,...,p_J)$ if $Y \in \{1,...,J+1\}$ (a categorical variable with $J+1$ levels), with probabilities $p_j = P(Y = j)$ for $j = 1,...,J$, and $P(Y = J+1) = 1 - \sum \limits_{j=1}^J p_j$. The purpose of this question is to think about how to model such a categorical variable.
+
+\begin{enumerate}
+\item[5.]
+
+\begin{enumerate}
+\item Let $y_j^* = \mathbb{I}\{y = j\}$. If $Y \sim Categorical(p_1,...,p_J)$, show that the probability function for $Y$ can be written
+
+$$f(y; p_1,...,p_J) = \left( \prod \limits_{j=1}^{J} p_j^{y_j^*} \right) \left( 1 - \sum \limits_{j=1}^{J} p_j \right)^{1 - \sum \limits_{j=1}^{J} y_j^*}$$
+
+\item A \textbf{multivariate EDM} generalizes the idea of an EDM from a univariate random variable to a vector random variable. A random vector $\mathbf{y}^*$ has a multivariate EDM distribution if its probability function can be written
+$$f(\mathbf{y}^*; \boldsymbol{\theta}, \phi) = a(\mathbf{y}^*, \phi) \exp \left\lbrace \frac{\mathbf{y}^{*T} \boldsymbol{\theta} - \kappa(\boldsymbol{\theta})}{\phi} \right\rbrace$$
+where $\boldsymbol{\theta}$ is a vector of the same length as $\mathbf{y}^*$, and $\phi > 0$, $\kappa(\boldsymbol{\theta})$, and $a(\mathbf{y}^*, \phi)$ are all scalars.\\
+
+Show that the Categorical distribution is a multivariate EDM with $\mathbf{y}^* = (Y_1^*,...,Y_{J}^*)^T$, by identifying $\boldsymbol{\theta}$, $\kappa(\boldsymbol{\theta})$, and $\phi$.
+
+\item Suppose we observe data $(\mathbf{x}_i, Y_i)$ where $Y_i | \mathbf{x}_i \sim Categorical(p_{i1},...,p_{iJ})$. The mean vector is $\boldsymbol{\mu}_i = \mathbb{E}[\mathbf{y}_i^*] = (p_{i1},...,p_{iJ})^T$. A \textbf{multivariate GLM} has systematic component
+
+\begin{align*}
+g_1(\boldsymbol{\mu}_i) &= \mathbf{x}_i^T \boldsymbol{\beta}_1 \\
+g_2(\boldsymbol{\mu}_i) &= \mathbf{x}_i^T \boldsymbol{\beta}_2  \\
+&\vdots \\
+g_J(\boldsymbol{\mu}_i) &= \mathbf{x}_i^T \boldsymbol{\beta}_J
+\end{align*}
+
+where $g_1,...,g_J$ are $J$ functions of $\boldsymbol{\mu}_i$, and $\boldsymbol{\beta}_1,...,\boldsymbol{\beta}_J$ are $J$ different coefficient vectors.\\
+
+Based on part (b), propose functions for $g_1,...,g_J$.
+
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}
