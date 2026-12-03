@@ -182,4 +182,58 @@ Based on part (b), propose functions for $g_1,...,g_J$.
 
 \end{enumerate}
 
+\section*{Linear mixed model}
+
+In matrix form, a linear mixed model can be written
+$$\mathbf{y} = \mathbf{X} \boldsymbol{\beta} + \mathbf{Z} \boldsymbol{u} + \boldsymbol{\varepsilon} \hspace{1cm} \boldsymbol{u} \sim N(\mathbf{0}, \mathbf{G}_{\boldsymbol{\theta}}), \ \boldsymbol{\varepsilon} \sim N(\mathbf{0}, \mathbf{R}_{\boldsymbol{\theta}})$$
+where $\boldsymbol{u}$ and $\boldsymbol{\varepsilon}$ are independent, and $\boldsymbol{\theta}$ is a vector of variance parameters.
+
+\begin{enumerate}
+\item[6.] Find the distribution of $\mathbf{y} | \mathbf{X}$.
+\end{enumerate}
+
+\section*{Intra-class correlation}
+
+Suppose we have a linear mixed model with a random intercept:
+\begin{align*}
+Y_{ij} = \mathbf{x}_{ij}^T \boldsymbol{\beta} + u_i + \varepsilon_{ij} \hspace{1cm} u_i \overset{iid}{\sim} N(0, \sigma_u^2), \ \varepsilon_{ij} \overset{iid}{\sim} N(0, \sigma_{\varepsilon}^2)
+\end{align*}
+and with $u$ and $\varepsilon$ independent. 
+
+\begin{enumerate}
+\item[7.] Show that $Corr(Y_{ij}, Y_{ik} | \mathbf{x}_{ij}, \mathbf{x}_{ik}) = \dfrac{\sigma_u^2}{\sigma_u^2 + \sigma_{\varepsilon}^2}$. (You may use the variance-covariance matrix from question 6).
+\end{enumerate}
+
+\section*{Generalized linear mixed model}
+
+The ideas of a linear mixed model can be extended fairly directly to different response distributions. For example, for a binary response we may consider the following model with a random intercept $u_i$:
+
+\begin{align*}
+Y_{ij} | \mathbf{x}_{ij}, u_i &\sim Bernoulli(p_{ij}) \\
+u_i &\overset{iid}{\sim} N(0, \sigma_u^2) \\
+\log \left( \frac{p_{ij}}{1 - p_{ij}} \right) &= \mathbf{x}_{ij}^T \boldsymbol{\beta} + u_i
+\end{align*}
+
+\noindent How should we interpret $\sigma_u^2$? The intra-class correlation (ICC) from question 7 is a natural measure for a \textit{linear} mixed model, but what about for a generalized linear mixed model? It turns out that a latent variable perspective is helpful!\\
+
+\noindent Let $Y_{ij}^*$ be a continuous variable, defined by
+$$Y_{ij}^* = \mathbf{x}_{ij}^T \boldsymbol{\beta} + u_i + \varepsilon_{ij}$$
+where the $\varepsilon_{ij}$ are iid samples from the standard logistic distribution independent of $u_i$, with pdf
+$$f_{\varepsilon}(t) = \dfrac{e^{-t}}{(1 + e^{-t})^2}, \ \ t \in (-\infty, \infty)$$
+Then, let $Y_{ij} = \mathbb{I}\{Y_{ij}^* > 0\}$.
+
+\begin{enumerate}
+\item[8.]
+
+\begin{enumerate}
+\item Show that 
+\begin{align*}
+Y_{ij} | \mathbf{x}_{ij}, u_i &\sim Bernoulli(p_{ij}) \\
+\log \left( \frac{p_{ij}}{1 - p_{ij}} \right) &= \mathbf{x}_{ij}^T \boldsymbol{\beta} + u_i
+\end{align*}
+
+\item Find an expression for $Corr(Y_{ij}^*, Y_{ik}^* | \mathbf{x}_{ij}, \mathbf{x}_{ik})$. You do not have to re-derive the ICC, and you may use the fact that the variance of the standard logistic distribution is $\pi^2/3$.
+\end{enumerate}
+\end{enumerate}
+
 \end{document}
