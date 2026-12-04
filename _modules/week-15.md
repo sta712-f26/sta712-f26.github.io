@@ -10,5 +10,8 @@ December 2
 
 December 4
 : Project work time
+
+: Final exam review questions
+  : [mathematical review](https://sta712-f26.github.io/homework/final_exam_review.pdf)
   
   
