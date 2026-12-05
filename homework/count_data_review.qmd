@@ -1,0 +1,411 @@
+---
+title: "Final Exam Review: Count Data Analysis"
+format: html
+execute:
+  message: FALSE
+  warning: FALSE
+---
+
+```{r, include=F}
+library(tidyverse)
+
+qresid_zeroinfl <- function(zi_m){
+  y <- zi_m$y
+  pred_probs <- predict(zi_m, type="prob")
+  resids <- rep(NA, length(y))
+  for(i in seq_along(y)){
+    cdf_b <- sum(pred_probs[i,1:(y[i]+1)])
+    if(y[i] == 0){
+      cdf_a <- 0
+    } else {
+      cdf_a <- sum(pred_probs[i,1:y[i]])
+    }
+    
+    resids[i] <- qnorm(runif(1, cdf_a, cdf_b))
+  }
+  return(resids)
+}
+
+serengeti <- read.csv("https://sta214-s23.github.io/projects/serengeti.csv")
+```
+
+# Data
+
+We have data from a long-term research program run by Wake Forest University in the Serengeti Park in Tanzania.  Dr. T. Michael Anderson in the Department of Biology runs the project, with assistance from Dr. Staci Hepler and Dr. Rob Erhardt in our Department of Statistical Sciences (along with folks at other universities).
+
+The data are obtained from cameras installed at 21 different sites in the Serengeti.  The cameras are triggered by motion and heat, so when an animal passes by they take a photgraph which is then uploaded to `snapshotserengeti.org`.  Volunteers classify the images after some training.  In this subset of the data you will analyze the counts of zebras over 8-day periods.  The variable `topi.count` counts the number of Topi during the 8 days at the particular site. Also measured are a number of environmental variables.
+
+## Variables
+
+The dataset provided contains the following columns:
+
+* `siteID` is simply an identifier for each location
+* `site.date` refers to the site and date of the 8 day period corresponding to the row
+* `date` refers to the date only of the 8 day period corresponding to the row
+* `ndvi` stands for *near depth vegetation index*, which is a measure of how "green" the location is.  Locations have high values of `ndvi` if they have a lot of vegetation, if the vegetation is of high quality and very green, or some combination of the two.
+* `topi.count` refers to the count of Topi that were spotted over the 8-day period.
+* `fire` refers to the presence of a detected wildfire in the 30 days preceeding the time period.
+* `amRivDist` is the distance from the location to the nearest river.  I honestly don't know the units, it's just some sort of length.
+* `LriskDry` is a measure of how "risky" the location is to lion predation.  It is computed based on the number of previous recorded lion attacks at the location.  It has no units.
+* `T50` is a count of the number of trees within 50 meters of the location.
+
+## Research question
+
+Is there a relationship between higher amounts of vegetation/greenery, and the number of Topi in an area?
+
+# Questions
+
+1. Why is the AIC for Model 1 not equal to deviance + 4?
+
+2. Why is the standard error for `fire` so high in Model 4?
+
+3. The row for `ndvi` in the output for Model 1b is missing. Fill in the estimate, standard error, and t value.
+
+4. An offset was not used in any of these models. Describe a situation in which we might want to use an offset when modeling the number of Topi in an area.
+
+5. Explain how you would assess whether any deviations in the quantile residual plots shown in the appendix are due to model mis-specification, or due to chance.
+
+6. Choose one of the models in the appendix to investigate the research question, and explain your choice.
+
+7. For your chosen model, interpret the estimated coefficient(s) in the fitted model that are relevant to the research question.
+
+8. Address the main research question.
+
+9. The models shown in the Appendix are fit under the assumption that the rows in the data are independent. 
+    * Is this a reasonable assumption? Why or why not?
+    * If this is *not* a reasonable assumption, how should we modify the model?
+
+# Appendix
+
+## EDA
+
+```{r, echo=F}
+serengeti |>
+  select(siteID, ndvi, fire, 
+         amRivDist, LriskDry, T50,
+         topi.count) |>
+  gtsummary::tbl_summary()
+```
+
+```{r, echo=F, fig.width=9, fig.height=3}
+library(patchwork)
+
+p1 <- serengeti |>
+  ggplot(aes(x = topi.count)) +
+  geom_bar() +
+  theme_bw() +
+  labs(x = "Topi count")
+
+p2 <- serengeti |>
+  ggplot(aes(x = ndvi)) +
+  geom_histogram() +
+  theme_bw() +
+  labs(x = "NDVI")
+
+p3 <- serengeti |>
+  ggplot(aes(x = ndvi, y = topi.count)) +
+  geom_point() +
+  theme_bw() +
+  labs(x = "NDVI", y = "Topi Count")
+
+p1 + p2 + p3
+```
+
+
+
+## Model 1
+
+```{r}
+m1 <- glm(topi.count ~ ndvi, family = poisson, data = serengeti)
+
+summary(m1)
+```
+
+```{r echo=F}
+topmodels::rootogram(m1)
+
+serengeti |>
+  mutate(qres = statmod::qresid(m1)) |>
+  ggplot(aes(x = ndvi, y = qres)) +
+  geom_point() +
+  theme_bw() +
+  geom_smooth() +
+  labs(x = "NDVI", y = "Randomized quantile residuals")
+
+serengeti |>
+  mutate(qres = statmod::qresid(m1)) |>
+  ggplot(aes(sample = qres)) +
+  geom_qq() +
+  geom_qq_line() +
+  geom_abline(slope = 1, intercept = 0, lty = 2, color = "orange") +
+  theme_bw() +
+  labs(x = "Observed residual quantiles", 
+       y = "Theoretical normal quantiles")
+```
+
+## Model 1b
+
+```{r eval=F}
+m1b <- glm(topi.count ~ ndvi, family = quasipoisson, 
+          data = serengeti)
+
+summary(m1b)
+```
+
+```
+Call:
+glm(formula = topi.count ~ ndvi, family = quasipoisson, data = serengeti)
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  -2.1627     0.5346  -4.046 5.63e-05 ***
+ndvi         
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for quasipoisson family taken to be 4.493782)
+
+    Null deviance: 1024.3  on 965  degrees of freedom
+Residual deviance: 1021.1  on 964  degrees of freedom
+AIC: NA
+
+Number of Fisher Scoring iterations: 6
+```
+
+
+## Model 2
+
+```{r}
+m2 <- MASS::glm.nb(topi.count ~ ndvi, data = serengeti)
+
+summary(m2)
+```
+
+```{r echo=F}
+topmodels::rootogram(m2)
+
+serengeti |>
+  mutate(qres = statmod::qresid(m2)) |>
+  ggplot(aes(x = ndvi, y = qres)) +
+  geom_point() +
+  theme_bw() +
+  geom_smooth() +
+  labs(x = "NDVI", y = "Randomized quantile residuals")
+
+serengeti |>
+  mutate(qres = statmod::qresid(m2)) |>
+  ggplot(aes(sample = qres)) +
+  geom_qq() +
+  geom_qq_line() +
+  geom_abline(slope = 1, intercept = 0, lty = 2, color = "orange") +
+  theme_bw() +
+  labs(x = "Observed residual quantiles", 
+       y = "Theoretical normal quantiles")
+```
+
+
+## Model 3
+
+```{r}
+m3 <- pscl::zeroinfl(topi.count ~ ndvi | 1, data = serengeti,
+                     dist = "poisson")
+
+summary(m3)
+```
+
+```{r echo=F}
+topmodels::rootogram(m3)
+
+serengeti |>
+  mutate(qres = qresid_zeroinfl(m3)) |>
+  ggplot(aes(x = ndvi, y = qres)) +
+  geom_point() +
+  theme_bw() +
+  geom_smooth() +
+  labs(x = "NDVI", y = "Randomized quantile residuals")
+
+serengeti |>
+  mutate(qres = qresid_zeroinfl(m3)) |>
+  ggplot(aes(sample = qres)) +
+  geom_qq() +
+  geom_qq_line() +
+  geom_abline(slope = 1, intercept = 0, lty = 2, color = "orange") +
+  theme_bw() +
+  labs(x = "Observed residual quantiles", 
+       y = "Theoretical normal quantiles")
+```
+
+## Model 4
+
+```{r}
+m4 <- pscl::zeroinfl(topi.count ~ ndvi | 1, data = serengeti,
+                     dist = "poisson")
+
+summary(m4)
+```
+
+```{r echo=F}
+topmodels::rootogram(m4)
+
+serengeti |>
+  mutate(qres = qresid_zeroinfl(m4)) |>
+  ggplot(aes(x = ndvi, y = qres)) +
+  geom_point() +
+  theme_bw() +
+  geom_smooth() +
+  labs(x = "NDVI", y = "Randomized quantile residuals")
+
+serengeti |>
+  mutate(qres = qresid_zeroinfl(m4)) |>
+  ggplot(aes(sample = qres)) +
+  geom_qq() +
+  geom_qq_line() +
+  geom_abline(slope = 1, intercept = 0, lty = 2, color = "orange") +
+  theme_bw() +
+  labs(x = "Observed residual quantiles", 
+       y = "Theoretical normal quantiles")
+```
+
+## Model 5
+
+```{r}
+m5 <- glm(topi.count ~ ndvi + fire + 
+            amRivDist + LriskDry + T50, 
+          family = poisson, data = serengeti)
+
+summary(m5)
+
+car::vif(m5)
+```
+
+## Model 6
+
+```{r}
+m6 <- glm(topi.count ~ ndvi + amRivDist +  
+            LriskDry + T50, 
+          family = poisson, data = serengeti)
+
+summary(m6)
+```
+
+
+```{r echo=F}
+topmodels::rootogram(m6)
+
+serengeti |>
+  mutate(qres = statmod::qresid(m6)) |>
+  ggplot(aes(x = ndvi, y = qres)) +
+  geom_point() +
+  theme_bw() +
+  geom_smooth() +
+  labs(x = "NDVI", y = "Randomized quantile residuals")
+
+serengeti |>
+  mutate(qres = statmod::qresid(m6)) |>
+  ggplot(aes(sample = qres)) +
+  geom_qq() +
+  geom_qq_line() +
+  geom_abline(slope = 1, intercept = 0, lty = 2, color = "orange") +
+  theme_bw() +
+  labs(x = "Observed residual quantiles", 
+       y = "Theoretical normal quantiles")
+```
+
+
+## Model 7
+
+```{r}
+m7 <- MASS::glm.nb(topi.count ~ ndvi + amRivDist +  
+                     LriskDry + T50, 
+            data = serengeti)
+
+summary(m7)
+```
+
+```{r echo=F}
+topmodels::rootogram(m7)
+
+serengeti |>
+  mutate(qres = statmod::qresid(m7)) |>
+  ggplot(aes(x = ndvi, y = qres)) +
+  geom_point() +
+  theme_bw() +
+  geom_smooth() +
+  labs(x = "NDVI", y = "Randomized quantile residuals")
+
+serengeti |>
+  mutate(qres = statmod::qresid(m7)) |>
+  ggplot(aes(sample = qres)) +
+  geom_qq() +
+  geom_qq_line() +
+  geom_abline(slope = 1, intercept = 0, lty = 2, color = "orange") +
+  theme_bw() +
+  labs(x = "Observed residual quantiles", 
+       y = "Theoretical normal quantiles")
+```
+
+## Model 8
+
+```{r}
+m8 <- pscl::zeroinfl(topi.count ~ ndvi + amRivDist +
+                       LriskDry + T50 | 1, 
+          data = serengeti, dist = "poisson")
+
+summary(m8)
+```
+
+```{r echo=F}
+topmodels::rootogram(m8)
+
+serengeti |>
+  mutate(qres = qresid_zeroinfl(m8)) |>
+  ggplot(aes(x = ndvi, y = qres)) +
+  geom_point() +
+  theme_bw() +
+  geom_smooth() +
+  labs(x = "NDVI", y = "Randomized quantile residuals")
+
+serengeti |>
+  mutate(qres = qresid_zeroinfl(m8)) |>
+  ggplot(aes(sample = qres)) +
+  geom_qq() +
+  geom_qq_line() +
+  geom_abline(slope = 1, intercept = 0, lty = 2, color = "orange") +
+  theme_bw() +
+  labs(x = "Observed residual quantiles", 
+       y = "Theoretical normal quantiles")
+```
+
+## Model 9
+
+```{r}
+m9 <- pscl::zeroinfl(topi.count ~ ndvi + amRivDist +  
+                       LriskDry + T50 | 1, 
+                     data = serengeti, dist = "negbin")
+
+summary(m9)
+```
+
+```{r echo=F}
+topmodels::rootogram(m9)
+
+serengeti |>
+  mutate(qres = qresid_zeroinfl(m9)) |>
+  ggplot(aes(x = ndvi, y = qres)) +
+  geom_point() +
+  theme_bw() +
+  geom_smooth() +
+  labs(x = "NDVI", y = "Randomized quantile residuals")
+
+serengeti |>
+  mutate(qres = qresid_zeroinfl(m9)) |>
+  ggplot(aes(sample = qres)) +
+  geom_qq() +
+  geom_qq_line() +
+  geom_abline(slope = 1, intercept = 0, lty = 2, color = "orange") +
+  theme_bw() +
+  labs(x = "Observed residual quantiles", 
+       y = "Theoretical normal quantiles")
+```
+
+

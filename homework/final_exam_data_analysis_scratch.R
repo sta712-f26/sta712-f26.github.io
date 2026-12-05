@@ -24,14 +24,9 @@ serengeti <- read.csv("https://sta214-s23.github.io/projects/serengeti.csv")
 
 serengeti |>
   select(siteID, ndvi, zebra.count, fire, 
-         amRivDist, TM100, LriskDry, T50) |>
+         amRivDist, LriskDry, T50) |>
   gtsummary::tbl_summary()
 
-
-serengeti |>
-  ggplot(aes(x = ndvi)) +
-  geom_histogram() +
-  theme_bw()
 
 serengeti |>
   ggplot(aes(x = ndvi)) +
@@ -50,9 +45,16 @@ serengeti |>
   theme_bw()
 
 serengeti |>
-  ggplot(aes(x = as.factor(TM100), y = topi.count)) +
+  ggplot(aes(x = amRivDist, y = topi.count)) +
   geom_point() +
+  theme_bw() +
   geom_jitter()
+
+serengeti |>
+  ggplot(aes(x = as.factor(amRivDist), y = topi.count)) +
+  geom_point() +
+  geom_jitter() +
+  theme_bw()
 
 
 m1 <- glm(topi.count ~ ndvi, family = poisson, data = serengeti)
