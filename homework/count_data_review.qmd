@@ -57,7 +57,7 @@ Is there a relationship between higher amounts of vegetation/greenery, and the n
 
 1. Why is the AIC for Model 1 not equal to deviance + 4?
 
-2. Why is the standard error for `fire` so high in Model 4?
+2. Why is the standard error for `fire` so high in Model 5?
 
 3. The row for `ndvi` in the output for Model 1b is missing. Fill in the estimate, standard error, and t value.
 
@@ -239,7 +239,7 @@ serengeti |>
 
 ```{r}
 m4 <- pscl::zeroinfl(topi.count ~ ndvi | 1, data = serengeti,
-                     dist = "poisson")
+                     dist = "negbin")
 
 summary(m4)
 ```

@@ -129,7 +129,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>Questions</h1>
 <ol type="1">
 <li><p>Why is the AIC for Model 1 not equal to deviance + 4?</p></li>
-<li><p>Why is the standard error for <code>fire</code> so high in Model 4?</p></li>
+<li><p>Why is the standard error for <code>fire</code> so high in Model 5?</p></li>
 <li><p>The row for <code>ndvi</code> in the output for Model 1b is missing. Fill in the estimate, standard error, and t value.</p></li>
 <li><p>An offset was not used in any of these models. Describe a situation in which we might want to use an offset when modeling the number of Topi in an area.</p></li>
 <li><p>Explain how you would assess whether any deviations in the quantile residual plots shown in the appendix are due to model mis-specification, or due to chance.</p></li>
@@ -149,23 +149,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="eda">EDA</h2>
 <div class="cell">
 <div class="cell-output-display">
-<div id="sbpkbcxnna" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#sbpkbcxnna table {
+<div id="kieoykqcdv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#kieoykqcdv table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#sbpkbcxnna thead, #sbpkbcxnna tbody, #sbpkbcxnna tfoot, #sbpkbcxnna tr, #sbpkbcxnna td, #sbpkbcxnna th {
+#kieoykqcdv thead, #kieoykqcdv tbody, #kieoykqcdv tfoot, #kieoykqcdv tr, #kieoykqcdv td, #kieoykqcdv th {
   border-style: none;
 }
 
-#sbpkbcxnna p {
+#kieoykqcdv p {
   margin: 0;
   padding: 0;
 }
 
-#sbpkbcxnna .gt_table {
+#kieoykqcdv .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -191,12 +191,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#sbpkbcxnna .gt_caption {
+#kieoykqcdv .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#sbpkbcxnna .gt_title {
+#kieoykqcdv .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -208,7 +208,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#sbpkbcxnna .gt_subtitle {
+#kieoykqcdv .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -220,7 +220,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#sbpkbcxnna .gt_heading {
+#kieoykqcdv .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -232,13 +232,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#sbpkbcxnna .gt_bottom_border {
+#kieoykqcdv .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#sbpkbcxnna .gt_col_headings {
+#kieoykqcdv .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -253,7 +253,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#sbpkbcxnna .gt_col_heading {
+#kieoykqcdv .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -273,7 +273,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#sbpkbcxnna .gt_column_spanner_outer {
+#kieoykqcdv .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -285,15 +285,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#sbpkbcxnna .gt_column_spanner_outer:first-child {
+#kieoykqcdv .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#sbpkbcxnna .gt_column_spanner_outer:last-child {
+#kieoykqcdv .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#sbpkbcxnna .gt_column_spanner {
+#kieoykqcdv .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -305,11 +305,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#sbpkbcxnna .gt_spanner_row {
+#kieoykqcdv .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#sbpkbcxnna .gt_group_heading {
+#kieoykqcdv .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -335,7 +335,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#sbpkbcxnna .gt_empty_group_heading {
+#kieoykqcdv .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -350,15 +350,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#sbpkbcxnna .gt_from_md > :first-child {
+#kieoykqcdv .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#sbpkbcxnna .gt_from_md > :last-child {
+#kieoykqcdv .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#sbpkbcxnna .gt_row {
+#kieoykqcdv .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -377,7 +377,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#sbpkbcxnna .gt_stub {
+#kieoykqcdv .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -390,7 +390,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#sbpkbcxnna .gt_stub_row_group {
+#kieoykqcdv .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -404,15 +404,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#sbpkbcxnna .gt_row_group_first td {
+#kieoykqcdv .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#sbpkbcxnna .gt_row_group_first th {
+#kieoykqcdv .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#sbpkbcxnna .gt_summary_row {
+#kieoykqcdv .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -422,16 +422,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#sbpkbcxnna .gt_first_summary_row {
+#kieoykqcdv .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#sbpkbcxnna .gt_first_summary_row.thick {
+#kieoykqcdv .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#sbpkbcxnna .gt_last_summary_row {
+#kieoykqcdv .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -441,7 +441,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#sbpkbcxnna .gt_grand_summary_row {
+#kieoykqcdv .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -451,7 +451,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#sbpkbcxnna .gt_first_grand_summary_row {
+#kieoykqcdv .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -461,7 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#sbpkbcxnna .gt_last_grand_summary_row_top {
+#kieoykqcdv .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -471,11 +471,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#sbpkbcxnna .gt_striped {
+#kieoykqcdv .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#sbpkbcxnna .gt_table_body {
+#kieoykqcdv .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -484,7 +484,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#sbpkbcxnna .gt_footnotes {
+#kieoykqcdv .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -498,7 +498,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#sbpkbcxnna .gt_footnote {
+#kieoykqcdv .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -507,7 +507,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#sbpkbcxnna .gt_sourcenotes {
+#kieoykqcdv .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -521,7 +521,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#sbpkbcxnna .gt_sourcenote {
+#kieoykqcdv .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -529,72 +529,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#sbpkbcxnna .gt_left {
+#kieoykqcdv .gt_left {
   text-align: left;
 }
 
-#sbpkbcxnna .gt_center {
+#kieoykqcdv .gt_center {
   text-align: center;
 }
 
-#sbpkbcxnna .gt_right {
+#kieoykqcdv .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#sbpkbcxnna .gt_font_normal {
+#kieoykqcdv .gt_font_normal {
   font-weight: normal;
 }
 
-#sbpkbcxnna .gt_font_bold {
+#kieoykqcdv .gt_font_bold {
   font-weight: bold;
 }
 
-#sbpkbcxnna .gt_font_italic {
+#kieoykqcdv .gt_font_italic {
   font-style: italic;
 }
 
-#sbpkbcxnna .gt_super {
+#kieoykqcdv .gt_super {
   font-size: 65%;
 }
 
-#sbpkbcxnna .gt_footnote_marks {
+#kieoykqcdv .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#sbpkbcxnna .gt_asterisk {
+#kieoykqcdv .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#sbpkbcxnna .gt_indent_1 {
+#kieoykqcdv .gt_indent_1 {
   text-indent: 5px;
 }
 
-#sbpkbcxnna .gt_indent_2 {
+#kieoykqcdv .gt_indent_2 {
   text-indent: 10px;
 }
 
-#sbpkbcxnna .gt_indent_3 {
+#kieoykqcdv .gt_indent_3 {
   text-indent: 15px;
 }
 
-#sbpkbcxnna .gt_indent_4 {
+#kieoykqcdv .gt_indent_4 {
   text-indent: 20px;
 }
 
-#sbpkbcxnna .gt_indent_5 {
+#kieoykqcdv .gt_indent_5 {
   text-indent: 25px;
 }
 
-#sbpkbcxnna .katex-display {
+#kieoykqcdv .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#sbpkbcxnna div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#kieoykqcdv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -975,31 +975,31 @@ Log-likelihood: -366.9 on 3 Df</code></pre>
 <h2 class="anchored" data-anchor-id="model-4">Model 4</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>m4 <span class="ot">&lt;-</span> pscl<span class="sc">::</span><span class="fu">zeroinfl</span>(topi.count <span class="sc">~</span> ndvi <span class="sc">|</span> <span class="dv">1</span>, <span class="at">data =</span> serengeti,</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>                     <span class="at">dist =</span> <span class="st">"poisson"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>                     <span class="at">dist =</span> <span class="st">"negbin"</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(m4)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
-pscl::zeroinfl(formula = topi.count ~ ndvi | 1, data = serengeti, dist = "poisson")
+pscl::zeroinfl(formula = topi.count ~ ndvi | 1, data = serengeti, dist = "negbin")
 
 Pearson residuals:
     Min      1Q  Median      3Q     Max 
--0.2350 -0.2335 -0.2329 -0.2322 14.4976 
+-0.1906 -0.1856 -0.1828 -0.1806 10.5970 
 
-Count model coefficients (poisson with log link):
-            Estimate Std. Error z value Pr(&gt;|z|)   
-(Intercept)   0.9450     0.3453   2.737  0.00621 **
-ndvi         -0.1435     0.6966  -0.206  0.83681   
+Count model coefficients (negbin with log link):
+            Estimate Std. Error z value Pr(&gt;|z|)
+(Intercept)   -2.271      2.167  -1.048    0.295
+ndvi           1.204      1.374   0.876    0.381
+Log(theta)    -3.141      2.171  -1.447    0.148
 
 Zero-inflation model coefficients (binomial with logit link):
-            Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)   2.5447     0.1323   19.24   &lt;2e-16 ***
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1 
+            Estimate Std. Error z value Pr(&gt;|z|)
+(Intercept)   -3.535     71.290   -0.05     0.96
 
-Number of iterations in BFGS optimization: 13 
-Log-likelihood: -366.9 on 3 Df</code></pre>
+Theta = 0.0432 
+Number of iterations in BFGS optimization: 212 
+Log-likelihood: -345.4 on 4 Df</code></pre>
 </div>
 </div>
 <div class="cell">
